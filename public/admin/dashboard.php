@@ -15,7 +15,7 @@ $savedMsg  = $_GET['saved'] ?? '';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Panel admina – Topolska Residence</title>
+    <title>Panel admina – Tarasy Gąski</title>
     <link rel="stylesheet" href="style.css">
     <meta name="robots" content="noindex, nofollow">
 </head>
@@ -23,7 +23,7 @@ $savedMsg  = $_GET['saved'] ?? '';
 
 <!-- Topbar -->
 <header class="topbar">
-    <span class="topbar-logo">Topolska <em>Residence</em> <small>Admin</small></span>
+    <span class="topbar-logo">Tarasy <em>Gąski</em> <small>Admin</small></span>
     <div class="topbar-actions">
         <a href="/" target="_blank" class="btn btn-sm btn-outline">↗ Strona</a>
         <a href="logout.php" class="btn btn-sm btn-danger">Wyloguj</a>

@@ -14,25 +14,26 @@ interface Lokal {
   metraz: number;
   pokoje: number;
   garaz: boolean;
+  balkon: boolean;
+  ogrodek: boolean;
   taras_dachowy: boolean;
   cena_m2: number;
   cena_total: number;
   status: "Dostępny" | "Rezerwacja" | "Sprzedany";
-  opis: string;
 }
 
 const statusColor: Record<string, string> = {
-  Dostępny: "bg-emerald-100 text-emerald-700",
-  Rezerwacja: "bg-amber-100 text-amber-700",
+  Dostępny:  "bg-emerald-100 text-emerald-700",
+  Rezerwacja:"bg-amber-100 text-amber-700",
   Sprzedany: "bg-red-100 text-red-600",
 };
 
 export default function ApartmentsSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const [lokale, setLokale] = useState<Lokal[]>([]);
+  const sectionRef   = useRef<HTMLElement>(null);
+  const [lokale, setLokale]         = useState<Lokal[]>([]);
   const [filterPietro, setFilterPietro] = useState("wszystkie");
-  const [filterStatus, setFilterStatus] = useState("wszystkie");
-  const [selected, setSelected] = useState<Lokal | null>(null);
+  const [filterPokoje, setFilterPokoje] = useState("wszystkie");
+  const [selected, setSelected]     = useState<Lokal | null>(null);
 
   useEffect(() => {
     fetch("/data/data.json")
@@ -47,15 +48,8 @@ export default function ApartmentsSection() {
         sectionRef.current,
         { opacity: 0, y: 40 },
         {
-          opacity: 1,
-          y: 0,
-          duration: 0.8,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 80%",
-            once: true,
-          },
+          opacity: 1, y: 0, duration: 0.8, ease: "power3.out",
+          scrollTrigger: { trigger: sectionRef.current, start: "top 80%", once: true },
         }
       );
     });
@@ -63,15 +57,14 @@ export default function ApartmentsSection() {
   }, []);
 
   const filtered = lokale.filter((l) => {
-    const matchPietro =
-      filterPietro === "wszystkie" || l.pietro === filterPietro;
-    const matchStatus =
-      filterStatus === "wszystkie" || l.status === filterStatus;
-    return matchPietro && matchStatus;
+    const matchPietro = filterPietro === "wszystkie" || l.pietro === filterPietro;
+    const matchPokoje = filterPokoje === "wszystkie" || String(l.pokoje) === filterPokoje;
+    return matchPietro && matchPokoje;
   });
 
   const sold = lokale.filter((l) => l.status === "Sprzedany").length;
-  const pct = lokale.length > 0 ? (sold / lokale.length) * 100 : 0;
+  const reserved = lokale.filter((l) => l.status === "Rezerwacja").length;
+  const pct = lokale.length > 0 ? ((sold + reserved) / lokale.length) * 100 : 0;
 
   return (
     <section
@@ -84,26 +77,26 @@ export default function ApartmentsSection() {
         {/* Nagłówek */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
           <div>
-            <p className="text-brand-wood text-xs font-medium tracking-[0.3em] uppercase mb-3">
+            <p className="text-brand-sea text-xs font-medium tracking-[0.3em] uppercase mb-3">
               Oferta
             </p>
             <h2
               id="apartamenty-title"
               className="font-display text-4xl md:text-5xl font-semibold text-brand-dark"
             >
-              Dostępne lokale
+              Wybierz swój apartament
             </h2>
           </div>
 
-          {/* Progress bar sprzedaży */}
+          {/* Progress bar */}
           <div className="md:w-72">
             <div className="flex justify-between text-sm text-gray-500 mb-2">
-              <span>Sprzedaż</span>
-              <span>{sold} / {lokale.length} lokali</span>
+              <span>Dostępność</span>
+              <span>{lokale.length - sold - reserved} / {lokale.length} wolnych</span>
             </div>
             <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
               <motion.div
-                className="h-full bg-brand-wood rounded-full"
+                className="h-full bg-brand-sea rounded-full"
                 initial={{ width: 0 }}
                 animate={{ width: `${pct}%` }}
                 transition={{ duration: 1.5, ease: "easeOut", delay: 0.5 }}
@@ -113,16 +106,16 @@ export default function ApartmentsSection() {
         </div>
 
         {/* Filtry */}
-        <div className="flex flex-wrap gap-3 mb-8" role="group" aria-label="Filtry lokali">
+        <div className="flex flex-wrap gap-3 mb-8" role="group" aria-label="Filtry apartamentów">
           <div className="flex gap-2 flex-wrap">
-            {["wszystkie", "Parter", "I piętro"].map((v) => (
+            {["wszystkie", "Parter", "I piętro", "II piętro"].map((v) => (
               <button
                 key={v}
                 onClick={() => setFilterPietro(v)}
                 className={`px-4 py-2 rounded-full text-sm font-medium border transition-colors duration-200 ${
                   filterPietro === v
                     ? "bg-brand-dark text-white border-brand-dark"
-                    : "bg-white text-gray-600 border-gray-200 hover:border-brand-wood"
+                    : "bg-white text-gray-600 border-gray-200 hover:border-brand-sea"
                 }`}
                 aria-pressed={filterPietro === v}
               >
@@ -131,41 +124,35 @@ export default function ApartmentsSection() {
             ))}
           </div>
           <div className="flex gap-2 flex-wrap">
-            {["wszystkie", "Dostępny", "Rezerwacja", "Sprzedany"].map((v) => (
+            {["wszystkie", "2", "3"].map((v) => (
               <button
                 key={v}
-                onClick={() => setFilterStatus(v)}
+                onClick={() => setFilterPokoje(v)}
                 className={`px-4 py-2 rounded-full text-sm font-medium border transition-colors duration-200 ${
-                  filterStatus === v
+                  filterPokoje === v
                     ? "bg-brand-dark text-white border-brand-dark"
-                    : "bg-white text-gray-600 border-gray-200 hover:border-brand-wood"
+                    : "bg-white text-gray-600 border-gray-200 hover:border-brand-sea"
                 }`}
-                aria-pressed={filterStatus === v}
+                aria-pressed={filterPokoje === v}
               >
-                {v === "wszystkie" ? "Wszystkie statusy" : v}
+                {v === "wszystkie" ? "Wszystkie" : `${v} pokoje`}
               </button>
             ))}
           </div>
         </div>
 
-        {/* Tabela / Karty */}
+        {/* Tabela */}
         <div className="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100">
-          {/* Desktop: tabela */}
+          {/* Desktop */}
           <div className="hidden md:block overflow-x-auto">
-            <table className="w-full" aria-label="Tabela dostępnych lokali">
+            <table className="w-full" aria-label="Lista apartamentów Tarasy Gąski">
               <thead className="bg-brand-dark text-white">
                 <tr>
-                  {["Nr lokalu", "Piętro", "Metraż", "Pokoje", "Udogodnienia", "Cena/m²", "Cena całk.", "Status", ""].map(
-                    (h) => (
-                      <th
-                        key={h}
-                        className="text-left text-xs font-medium tracking-wider uppercase px-6 py-4"
-                        scope="col"
-                      >
-                        {h}
-                      </th>
-                    )
-                  )}
+                  {["Nr", "Piętro", "Metraż", "Pokoje", "Udogodnienia", "Cena/m² (netto)", "Cena całk. (netto)", "Status", ""].map((h) => (
+                    <th key={h} className="text-left text-xs font-medium tracking-wider uppercase px-5 py-4" scope="col">
+                      {h}
+                    </th>
+                  ))}
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-50">
@@ -178,47 +165,37 @@ export default function ApartmentsSection() {
                       exit={{ opacity: 0 }}
                       className="hover:bg-brand-cream/50 transition-colors duration-200"
                     >
-                      <td className="px-6 py-5 font-semibold text-brand-dark">
-                        Lokal {l.nr}
-                      </td>
-                      <td className="px-6 py-5 text-gray-600">{l.pietro}</td>
-                      <td className="px-6 py-5 font-medium">{l.metraz} m²</td>
-                      <td className="px-6 py-5 text-gray-600">{l.pokoje}</td>
-                      <td className="px-6 py-5">
+                      <td className="px-5 py-4 font-semibold text-brand-dark">#{l.nr}</td>
+                      <td className="px-5 py-4 text-gray-600">{l.pietro}</td>
+                      <td className="px-5 py-4 font-medium">{l.metraz} m²</td>
+                      <td className="px-5 py-4 text-gray-600">{l.pokoje}</td>
+                      <td className="px-5 py-4">
                         <div className="flex gap-1 flex-wrap">
-                          {l.garaz && (
-                            <span className="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded-full">
-                              Garaż
-                            </span>
-                          )}
-                          {l.taras_dachowy && (
-                            <span className="text-xs bg-brand-wood/10 text-brand-wood px-2 py-1 rounded-full font-medium">
-                              Dach tarasowy ★
-                            </span>
-                          )}
+                          {l.ogrodek && <span className="text-xs bg-green-50 text-green-700 px-2 py-1 rounded-full">Ogródek</span>}
+                          {l.balkon  && <span className="text-xs bg-blue-50 text-blue-700 px-2 py-1 rounded-full">Balkon</span>}
+                          {l.taras_dachowy && <span className="text-xs bg-brand-sea/10 text-brand-deep px-2 py-1 rounded-full font-medium">Taras ★</span>}
+                          {l.garaz   && <span className="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded-full">Parking</span>}
                         </div>
                       </td>
-                      <td className="px-6 py-5 text-gray-600">
+                      <td className="px-5 py-4 text-gray-600">
                         {l.cena_m2.toLocaleString("pl-PL")} zł
                       </td>
-                      <td className="px-6 py-5 font-semibold text-brand-dark">
+                      <td className="px-5 py-4 font-semibold text-brand-dark">
                         {l.cena_total.toLocaleString("pl-PL")} zł
                       </td>
-                      <td className="px-6 py-5">
-                        <span
-                          className={`text-xs font-medium px-3 py-1.5 rounded-full ${statusColor[l.status]}`}
-                        >
+                      <td className="px-5 py-4">
+                        <span className={`text-xs font-medium px-3 py-1.5 rounded-full ${statusColor[l.status]}`}>
                           {l.status}
                         </span>
                       </td>
-                      <td className="px-6 py-5">
+                      <td className="px-5 py-4">
                         {l.status === "Dostępny" && (
                           <button
                             onClick={() => setSelected(l)}
-                            className="text-xs font-medium text-brand-wood hover:text-brand-dark underline underline-offset-2 transition-colors"
-                            aria-label={`Zapytaj o lokal ${l.nr}`}
+                            className="text-xs font-medium text-brand-sea hover:text-brand-dark underline underline-offset-2 transition-colors"
+                            aria-label={`Zapytaj o apartament ${l.nr}`}
                           >
-                            Zapytaj
+                            Zapytaj →
                           </button>
                         )}
                       </td>
@@ -235,14 +212,10 @@ export default function ApartmentsSection() {
               <div key={l.id} className="p-5">
                 <div className="flex justify-between items-start mb-3">
                   <div>
-                    <p className="font-semibold text-brand-dark">
-                      Lokal {l.nr}
-                    </p>
+                    <p className="font-semibold text-brand-dark">#{l.nr}</p>
                     <p className="text-sm text-gray-500">{l.pietro}</p>
                   </div>
-                  <span
-                    className={`text-xs font-medium px-3 py-1.5 rounded-full ${statusColor[l.status]}`}
-                  >
+                  <span className={`text-xs font-medium px-3 py-1.5 rounded-full ${statusColor[l.status]}`}>
                     {l.status}
                   </span>
                 </div>
@@ -262,17 +235,10 @@ export default function ApartmentsSection() {
                     </p>
                   </div>
                 </div>
-                <div className="flex gap-2 flex-wrap">
-                  {l.garaz && (
-                    <span className="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded-full">
-                      Garaż
-                    </span>
-                  )}
-                  {l.taras_dachowy && (
-                    <span className="text-xs bg-brand-wood/10 text-brand-wood px-2 py-1 rounded-full font-medium">
-                      Dach tarasowy ★
-                    </span>
-                  )}
+                <div className="flex gap-1 flex-wrap">
+                  {l.ogrodek && <span className="text-xs bg-green-50 text-green-700 px-2 py-1 rounded-full">Ogródek</span>}
+                  {l.balkon  && <span className="text-xs bg-blue-50 text-blue-700 px-2 py-1 rounded-full">Balkon</span>}
+                  {l.taras_dachowy && <span className="text-xs bg-brand-sea/10 text-brand-deep px-2 py-1 rounded-full font-medium">Taras ★</span>}
                 </div>
               </div>
             ))}
@@ -280,12 +246,11 @@ export default function ApartmentsSection() {
         </div>
 
         <p className="text-xs text-gray-400 mt-4 text-center">
-          * Ceny są cenami brutto. Aktualna oferta na dzień {new Date().toLocaleDateString("pl-PL")}.
-          Deweloper zastrzega prawo do zmiany cen.
+          Ceny netto + VAT 23%. Stan na {new Date().toLocaleDateString("pl-PL")}. Deweloper zastrzega prawo do zmiany cen.
         </p>
       </div>
 
-      {/* Modal zapytania */}
+      {/* Modal */}
       <AnimatePresence>
         {selected && (
           <motion.div
@@ -305,21 +270,18 @@ export default function ApartmentsSection() {
               exit={{ scale: 0.9, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
             >
-              <h3
-                id="modal-title"
-                className="font-display text-2xl font-semibold text-brand-dark mb-2"
-              >
-                Lokal {selected.nr}
+              <h3 id="modal-title" className="font-display text-2xl font-semibold text-brand-dark mb-1">
+                Apartament #{selected.nr}
               </h3>
-              <p className="text-gray-500 mb-6">
+              <p className="text-gray-500 mb-2">
                 {selected.metraz} m² · {selected.pokoje} pokoje · {selected.pietro}
               </p>
               <p className="text-brand-dark font-semibold text-xl mb-6">
-                {selected.cena_total.toLocaleString("pl-PL")} zł
+                {selected.cena_total.toLocaleString("pl-PL")} zł netto
               </p>
               <a
                 href="/#kontakt"
-                className="block text-center bg-brand-wood text-white font-medium py-3 rounded-full hover:bg-brand-dark transition-colors"
+                className="block text-center bg-brand-sea text-white font-medium py-3 rounded-full hover:bg-brand-deep transition-colors"
                 onClick={() => setSelected(null)}
               >
                 Przejdź do formularza kontaktowego

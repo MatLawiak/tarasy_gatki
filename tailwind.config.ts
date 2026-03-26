@@ -10,15 +10,15 @@ const config: Config = {
     extend: {
       colors: {
         brand: {
-          dark: "#1a1a1a",
-          cream: "#f5f3ef",
-          wood: "#c4956a",
-          gold: "#b8a07a",
-          light: "#fafaf8",
+          dark:  "#12242A",
+          cream: "#EEF5F7",
+          sea:   "#5B9BAD",
+          deep:  "#2D5F6A",
+          light: "#F5FAFB",
         },
       },
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
+        sans:    ["Inter", "system-ui", "sans-serif"],
         display: ["'Playfair Display'", "Georgia", "serif"],
       },
       animation: {
@@ -27,7 +27,7 @@ const config: Config = {
       keyframes: {
         fadeUp: {
           from: { opacity: "0", transform: "translateY(40px)" },
-          to: { opacity: "1", transform: "translateY(0)" },
+          to:   { opacity: "1", transform: "translateY(0)" },
         },
       },
     },

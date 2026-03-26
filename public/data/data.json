@@ -1,86 +1,48 @@
 {
   "inwestycja": {
-    "nazwa": "Topolska Residence",
-    "podtytul": "Kameralna inwestycja premium w sercu Środy Wielkopolskiej",
-    "opis": "Topolska Residence to ekskluzywny, 4-lokalowy budynek mieszkalny przy głównej ulicy wjazdowej do Środy Wielkopolskiej. Nowoczesna architektura, garaże w bryle, prywatne tarasy i wyjątkowy dach tarasowy – zaledwie 30 km od Poznania.",
-    "lokalizacja": {
-      "ulica": "ul. Topolska",
-      "miasto": "Środa Wielkopolska",
-      "kod": "63-000",
-      "wojewodztwo": "wielkopolskie",
-      "lat": 52.2296,
-      "lng": 17.2756
-    },
+    "nazwa": "Tarasy Gąski",
+    "deweloper": "AT Inwest Gąski sp. z o.o.",
+    "krs": "0001129137",
+    "nip": "7831912871",
+    "regon": "529729496",
+    "adres": "ul. Św. Marcin 29/8, 61-806 Poznań",
+    "biuro_sprzedazy": "ul. Turystyczna 4, Gąski",
+    "telefon": "+48 577 855 511",
+    "email": "info@at-inwest.pl",
+    "operator": "BLU Apartments sp. z o.o.",
     "hero": {
-      "naglowek": "Topolska Residence",
-      "podtytul": "Twój dom premium – 30 minut od Poznania",
-      "cta": "Sprawdź dostępność"
-    },
-    "zdjecie_hero": "/images/hero.png"
-  },
-  "deweloper": {
-    "nazwa": "[Nazwa dewelopera]",
-    "forma_prawna": "",
-    "krs": "",
-    "nip": "",
-    "regon": "",
-    "telefon": "",
-    "email": "",
-    "adres_siedziby": "",
-    "biuro_sprzedazy": "ul. Topolska, 63-000 Środa Wielkopolska"
+      "h1": "Tarasy Gąski",
+      "podtytul": "Apartamenty inwestycyjne 150 m od morza. Bezobsługowy najem, model 80/20, sezon 2027.",
+      "cta": "Wybierz apartament",
+      "obraz": "/images/hero.png"
+    }
   },
   "lokale": [
-    {
-      "id": "L01",
-      "nr": "01",
-      "pietro": "Parter",
-      "metraz": 70,
-      "pokoje": 3,
-      "garaz": true,
-      "taras_dachowy": false,
-      "cena_m2": 6500,
-      "cena_total": 455000,
-      "status": "Dostępny",
-      "opis": "Przestronny lokal parterowy z garażem. Możliwość adaptacji na cel usługowy lub biurowy."
-    },
-    {
-      "id": "L02",
-      "nr": "02",
-      "pietro": "Parter",
-      "metraz": 70,
-      "pokoje": 3,
-      "garaz": true,
-      "taras_dachowy": false,
-      "cena_m2": 6500,
-      "cena_total": 455000,
-      "status": "Dostępny",
-      "opis": "Przestronny lokal parterowy z garażem. Możliwość adaptacji na cel usługowy lub biurowy."
-    },
-    {
-      "id": "L03",
-      "nr": "03",
-      "pietro": "I piętro",
-      "metraz": 100,
-      "pokoje": 4,
-      "garaz": false,
-      "taras_dachowy": true,
-      "cena_m2": 7800,
-      "cena_total": 780000,
-      "status": "Dostępny",
-      "opis": "Prestiżowy lokal na I piętrze z ekskluzywnym dachem tarasowym – unikat w okolicy."
-    },
-    {
-      "id": "L04",
-      "nr": "04",
-      "pietro": "I piętro",
-      "metraz": 100,
-      "pokoje": 4,
-      "garaz": false,
-      "taras_dachowy": true,
-      "cena_m2": 7800,
-      "cena_total": 780000,
-      "status": "Dostępny",
-      "opis": "Prestiżowy lokal na I piętrze z ekskluzywnym dachem tarasowym – unikat w okolicy."
-    }
+    { "id": "M1",  "nr": "M1",  "pietro": "Parter",    "pokoje": 2, "metraz": 29.8, "cena_m2": 11500, "cena_total": 342700,  "status": "Dostępny",   "garaz": false, "balkon": false, "ogrodek": true,  "taras_dachowy": false },
+    { "id": "M2",  "nr": "M2",  "pietro": "Parter",    "pokoje": 2, "metraz": 29.8, "cena_m2": 12000, "cena_total": 357600,  "status": "Dostępny",   "garaz": false, "balkon": false, "ogrodek": true,  "taras_dachowy": false },
+    { "id": "M3",  "nr": "M3",  "pietro": "Parter",    "pokoje": 3, "metraz": 52.1, "cena_m2": 12700, "cena_total": 661670,  "status": "Rezerwacja", "garaz": false, "balkon": false, "ogrodek": true,  "taras_dachowy": false },
+    { "id": "M4",  "nr": "M4",  "pietro": "Parter",    "pokoje": 2, "metraz": 38.2, "cena_m2": 11912, "cena_total": 454818,  "status": "Dostępny",   "garaz": false, "balkon": false, "ogrodek": true,  "taras_dachowy": false },
+    { "id": "M5",  "nr": "M5",  "pietro": "Parter",    "pokoje": 2, "metraz": 33.0, "cena_m2": 11200, "cena_total": 369600,  "status": "Dostępny",   "garaz": false, "balkon": false, "ogrodek": true,  "taras_dachowy": false },
+    { "id": "M6",  "nr": "M6",  "pietro": "Parter",    "pokoje": 2, "metraz": 29.8, "cena_m2": 11000, "cena_total": 327800,  "status": "Dostępny",   "garaz": false, "balkon": false, "ogrodek": true,  "taras_dachowy": false },
+    { "id": "M7",  "nr": "M7",  "pietro": "Parter",    "pokoje": 2, "metraz": 33.5, "cena_m2": 11100, "cena_total": 371850,  "status": "Dostępny",   "garaz": false, "balkon": false, "ogrodek": true,  "taras_dachowy": false },
+    { "id": "M8",  "nr": "M8",  "pietro": "Parter",    "pokoje": 2, "metraz": 38.7, "cena_m2": 10800, "cena_total": 418176,  "status": "Dostępny",   "garaz": false, "balkon": false, "ogrodek": true,  "taras_dachowy": false },
+    { "id": "M9",  "nr": "M9",  "pietro": "I piętro",  "pokoje": 2, "metraz": 34.2, "cena_m2": 11810, "cena_total": 403902,  "status": "Dostępny",   "garaz": false, "balkon": true,  "ogrodek": false, "taras_dachowy": false },
+    { "id": "M10", "nr": "M10", "pietro": "I piętro",  "pokoje": 2, "metraz": 34.2, "cena_m2": 11900, "cena_total": 407175,  "status": "Dostępny",   "garaz": false, "balkon": true,  "ogrodek": false, "taras_dachowy": false },
+    { "id": "M11", "nr": "M11", "pietro": "I piętro",  "pokoje": 2, "metraz": 38.5, "cena_m2": 11600, "cena_total": 446600,  "status": "Dostępny",   "garaz": false, "balkon": true,  "ogrodek": false, "taras_dachowy": false },
+    { "id": "M12", "nr": "M12", "pietro": "I piętro",  "pokoje": 3, "metraz": 52.1, "cena_m2": 11395, "cena_total": 593680,  "status": "Dostępny",   "garaz": false, "balkon": true,  "ogrodek": false, "taras_dachowy": false },
+    { "id": "M13", "nr": "M13", "pietro": "I piętro",  "pokoje": 2, "metraz": 35.5, "cena_m2": 11700, "cena_total": 415350,  "status": "Dostępny",   "garaz": false, "balkon": true,  "ogrodek": false, "taras_dachowy": false },
+    { "id": "M14", "nr": "M14", "pietro": "I piętro",  "pokoje": 3, "metraz": 40.4, "cena_m2": 11500, "cena_total": 464600,  "status": "Dostępny",   "garaz": false, "balkon": true,  "ogrodek": false, "taras_dachowy": false },
+    { "id": "M15", "nr": "M15", "pietro": "I piętro",  "pokoje": 3, "metraz": 48.9, "cena_m2": 11408, "cena_total": 557851,  "status": "Dostępny",   "garaz": false, "balkon": true,  "ogrodek": false, "taras_dachowy": false },
+    { "id": "M16", "nr": "M16", "pietro": "I piętro",  "pokoje": 2, "metraz": 40.4, "cena_m2": 10898, "cena_total": 440279,  "status": "Dostępny",   "garaz": false, "balkon": true,  "ogrodek": false, "taras_dachowy": false },
+    { "id": "M17", "nr": "M17", "pietro": "I piętro",  "pokoje": 2, "metraz": 29.4, "cena_m2": 11700, "cena_total": 343980,  "status": "Dostępny",   "garaz": false, "balkon": true,  "ogrodek": false, "taras_dachowy": false },
+    { "id": "M18", "nr": "M18", "pietro": "II piętro", "pokoje": 2, "metraz": 34.2, "cena_m2": 12111, "cena_total": 414196,  "status": "Dostępny",   "garaz": false, "balkon": true,  "ogrodek": false, "taras_dachowy": false },
+    { "id": "M19", "nr": "M19", "pietro": "II piętro", "pokoje": 2, "metraz": 34.2, "cena_m2": 12200, "cena_total": 417240,  "status": "Dostępny",   "garaz": false, "balkon": true,  "ogrodek": false, "taras_dachowy": false },
+    { "id": "M20", "nr": "M20", "pietro": "II piętro", "pokoje": 2, "metraz": 38.5, "cena_m2": 12000, "cena_total": 462000,  "status": "Dostępny",   "garaz": false, "balkon": true,  "ogrodek": false, "taras_dachowy": false },
+    { "id": "M21", "nr": "M21", "pietro": "II piętro", "pokoje": 3, "metraz": 52.1, "cena_m2": 13000, "cena_total": 677300,  "status": "Rezerwacja", "garaz": false, "balkon": false, "ogrodek": false, "taras_dachowy": true  },
+    { "id": "M22", "nr": "M22", "pietro": "II piętro", "pokoje": 2, "metraz": 38.5, "cena_m2": 12500, "cena_total": 481250,  "status": "Dostępny",   "garaz": false, "balkon": false, "ogrodek": false, "taras_dachowy": true  },
+    { "id": "M23", "nr": "M23", "pietro": "II piętro", "pokoje": 3, "metraz": 42.0, "cena_m2": 12800, "cena_total": 537600,  "status": "Dostępny",   "garaz": false, "balkon": false, "ogrodek": false, "taras_dachowy": true  },
+    { "id": "M24", "nr": "M24", "pietro": "II piętro", "pokoje": 3, "metraz": 40.5, "cena_m2": 12600, "cena_total": 510300,  "status": "Dostępny",   "garaz": false, "balkon": false, "ogrodek": false, "taras_dachowy": true  },
+    { "id": "M25", "nr": "M25", "pietro": "II piętro", "pokoje": 2, "metraz": 40.4, "cena_m2": 11196, "cena_total": 452318,  "status": "Dostępny",   "garaz": false, "balkon": true,  "ogrodek": false, "taras_dachowy": false },
+    { "id": "M26", "nr": "M26", "pietro": "II piętro", "pokoje": 2, "metraz": 32.8, "cena_m2": 12300, "cena_total": 403440,  "status": "Dostępny",   "garaz": false, "balkon": true,  "ogrodek": false, "taras_dachowy": false }
   ]
 }

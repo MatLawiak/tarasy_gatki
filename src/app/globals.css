@@ -4,11 +4,11 @@
 @tailwind utilities;
 
 :root {
-  --brand-dark: #1a1a1a;
-  --brand-cream: #f5f3ef;
-  --brand-wood: #c4956a;
-  --brand-gold: #b8a07a;
-  --brand-light: #fafaf8;
+  --brand-dark:  #12242A;
+  --brand-cream: #EEF5F7;
+  --brand-sea:   #5B9BAD;
+  --brand-deep:  #2D5F6A;
+  --brand-light: #F5FAFB;
 }
 
 html {
@@ -44,7 +44,7 @@ body {
 
 /* Focus visible — WCAG */
 :focus-visible {
-  outline: 2px solid var(--brand-wood);
+  outline: 2px solid var(--brand-sea);
   outline-offset: 3px;
 }
 
@@ -56,11 +56,11 @@ body {
 
 /* Swiper overrides */
 .swiper-pagination-bullet-active {
-  background: var(--brand-wood) !important;
+  background: var(--brand-sea) !important;
 }
 .swiper-button-next,
 .swiper-button-prev {
-  color: var(--brand-wood) !important;
+  color: var(--brand-sea) !important;
 }
 
 /* Scrollbar */
@@ -71,7 +71,7 @@ body {
   background: var(--brand-cream);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--brand-wood);
+  background: var(--brand-sea);
   border-radius: 3px;
 }
 

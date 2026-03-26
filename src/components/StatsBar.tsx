@@ -8,21 +8,20 @@ import { CountUp } from "countup.js";
 gsap.registerPlugin(ScrollTrigger);
 
 const stats = [
-  { value: 4, suffix: "", label: "lokale w budynku", prefix: "" },
-  { value: 100, suffix: " m²", label: "maks. powierzchnia", prefix: "do " },
-  { value: 30, suffix: " km", label: "od Poznania", prefix: "" },
-  { value: 2026, suffix: "", label: "rok oddania", prefix: "" },
+  { value: 26,   suffix: "",       label: "apartamentów",          prefix: "" },
+  { value: 150,  suffix: " m",     label: "od plaży",              prefix: "" },
+  { value: 52,   suffix: " m²",    label: "maks. metraż",          prefix: "do " },
+  { value: 2027, suffix: "",       label: "sezon startowy",        prefix: "" },
 ];
 
 export default function StatsBar() {
   const sectionRef = useRef<HTMLDivElement>(null);
-  const itemRefs = useRef<HTMLSpanElement[]>([]);
+  const itemRefs   = useRef<HTMLSpanElement[]>([]);
 
   useEffect(() => {
     const mm = gsap.matchMedia();
 
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      // Reveal sekcji
       gsap.fromTo(
         sectionRef.current,
         { opacity: 0, y: 30 },
@@ -38,7 +37,6 @@ export default function StatsBar() {
         }
       );
 
-      // CountUp dla każdego licznika
       stats.forEach((stat, i) => {
         const el = itemRefs.current[i];
         if (!el) return;
@@ -70,28 +68,20 @@ export default function StatsBar() {
           <div key={stat.label} className="flex flex-col items-center gap-1">
             <div className="flex items-baseline gap-0.5">
               {stat.prefix && (
-                <span className="text-brand-wood text-2xl font-light">
-                  {stat.prefix}
-                </span>
+                <span className="text-brand-sea text-2xl font-light">{stat.prefix}</span>
               )}
               <span
-                ref={(el) => {
-                  if (el) itemRefs.current[i] = el;
-                }}
-                className="text-4xl font-display font-semibold text-brand-wood"
+                ref={(el) => { if (el) itemRefs.current[i] = el; }}
+                className="text-4xl font-display font-semibold text-brand-sea"
                 aria-label={`${stat.value}${stat.suffix}`}
               >
                 {stat.value}
               </span>
               {stat.suffix && (
-                <span className="text-brand-wood text-2xl font-light">
-                  {stat.suffix}
-                </span>
+                <span className="text-brand-sea text-2xl font-light">{stat.suffix}</span>
               )}
             </div>
-            <p className="text-white/60 text-sm tracking-wide uppercase">
-              {stat.label}
-            </p>
+            <p className="text-white/60 text-sm tracking-wide uppercase">{stat.label}</p>
           </div>
         ))}
       </div>

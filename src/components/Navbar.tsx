@@ -3,17 +3,18 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
+import Image from "next/image";
 
 const links = [
   { href: "/#o-inwestycji", label: "O inwestycji" },
-  { href: "/#apartamenty", label: "Apartamenty" },
-  { href: "/#lokalizacja", label: "Lokalizacja" },
-  { href: "/#faq", label: "FAQ" },
-  { href: "/#kontakt", label: "Kontakt" },
+  { href: "/#apartamenty",  label: "Apartamenty" },
+  { href: "/#lokalizacja",  label: "Lokalizacja" },
+  { href: "/#dla-inwestora", label: "Dla inwestora" },
+  { href: "/#kontakt",      label: "Kontakt" },
 ];
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
+  const [scrolled,   setScrolled]   = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
@@ -27,8 +28,8 @@ export default function Navbar() {
       className="fixed top-0 left-0 right-0 z-50"
       animate={{
         backgroundColor: scrolled ? "rgba(255,255,255,0.97)" : "rgba(0,0,0,0)",
-        backdropFilter: scrolled ? "blur(12px)" : "blur(0px)",
-        boxShadow: scrolled ? "0 1px 24px rgba(0,0,0,0.08)" : "none",
+        backdropFilter:  scrolled ? "blur(12px)" : "blur(0px)",
+        boxShadow:       scrolled ? "0 1px 24px rgba(0,0,0,0.08)" : "none",
       }}
       transition={{ duration: 0.35, ease: "easeInOut" }}
     >
@@ -39,21 +40,34 @@ export default function Navbar() {
         {/* Logo */}
         <Link
           href="/"
-          className={`font-display font-semibold text-xl tracking-tight transition-colors duration-300 ${
-            scrolled ? "text-brand-dark" : "text-white"
-          }`}
-          aria-label="Topolska Residence – strona główna"
+          className="flex items-center gap-3"
+          aria-label="Tarasy Gąski – strona główna"
         >
-          Topolska <span className="text-brand-wood">Residence</span>
+          <div className="relative w-8 h-8 flex-shrink-0">
+            <Image
+              src="/images/logo.png"
+              alt="Tarasy Gąski logo"
+              fill
+              className="object-contain"
+              sizes="32px"
+            />
+          </div>
+          <span
+            className={`font-display font-semibold text-lg tracking-tight transition-colors duration-300 ${
+              scrolled ? "text-brand-dark" : "text-white"
+            }`}
+          >
+            Tarasy <span className="text-brand-sea">Gąski</span>
+          </span>
         </Link>
 
         {/* Desktop links */}
-        <ul className="hidden md:flex items-center gap-8" role="list">
+        <ul className="hidden md:flex items-center gap-7" role="list">
           {links.map((l) => (
             <li key={l.href}>
               <Link
                 href={l.href}
-                className={`text-sm font-medium tracking-wide transition-colors duration-300 hover:text-brand-wood ${
+                className={`text-sm font-medium tracking-wide transition-colors duration-300 hover:text-brand-sea ${
                   scrolled ? "text-brand-dark" : "text-white/90"
                 }`}
               >
@@ -66,9 +80,9 @@ export default function Navbar() {
         {/* CTA */}
         <a
           href="/#kontakt"
-          className="hidden md:inline-flex items-center gap-2 bg-brand-wood text-white text-sm font-medium px-5 py-2.5 rounded-full hover:bg-brand-dark transition-colors duration-300"
+          className="hidden md:inline-flex items-center gap-2 bg-brand-sea text-white text-sm font-medium px-5 py-2.5 rounded-full hover:bg-brand-deep transition-colors duration-300"
         >
-          Sprawdź dostępność
+          Zapytaj o apartament
         </a>
 
         {/* Mobile hamburger */}
@@ -80,21 +94,9 @@ export default function Navbar() {
           aria-label={mobileOpen ? "Zamknij menu" : "Otwórz menu"}
           aria-expanded={mobileOpen}
         >
-          <span
-            className={`block w-6 h-0.5 bg-current transition-transform duration-300 ${
-              mobileOpen ? "rotate-45 translate-y-2" : ""
-            }`}
-          />
-          <span
-            className={`block w-6 h-0.5 bg-current transition-opacity duration-300 ${
-              mobileOpen ? "opacity-0" : ""
-            }`}
-          />
-          <span
-            className={`block w-6 h-0.5 bg-current transition-transform duration-300 ${
-              mobileOpen ? "-rotate-45 -translate-y-2" : ""
-            }`}
-          />
+          <span className={`block w-6 h-0.5 bg-current transition-transform duration-300 ${mobileOpen ? "rotate-45 translate-y-2" : ""}`} />
+          <span className={`block w-6 h-0.5 bg-current transition-opacity duration-300 ${mobileOpen ? "opacity-0" : ""}`} />
+          <span className={`block w-6 h-0.5 bg-current transition-transform duration-300 ${mobileOpen ? "-rotate-45 -translate-y-2" : ""}`} />
         </button>
       </nav>
 
@@ -113,7 +115,7 @@ export default function Navbar() {
                 <li key={l.href}>
                   <Link
                     href={l.href}
-                    className="text-brand-dark font-medium text-base hover:text-brand-wood transition-colors"
+                    className="text-brand-dark font-medium text-base hover:text-brand-sea transition-colors"
                     onClick={() => setMobileOpen(false)}
                   >
                     {l.label}
@@ -123,10 +125,10 @@ export default function Navbar() {
               <li>
                 <a
                   href="/#kontakt"
-                  className="inline-flex bg-brand-wood text-white font-medium px-5 py-2.5 rounded-full hover:bg-brand-dark transition-colors"
+                  className="inline-flex bg-brand-sea text-white font-medium px-5 py-2.5 rounded-full hover:bg-brand-deep transition-colors"
                   onClick={() => setMobileOpen(false)}
                 >
-                  Sprawdź dostępność
+                  Zapytaj o apartament
                 </a>
               </li>
             </ul>

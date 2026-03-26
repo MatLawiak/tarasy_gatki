@@ -10,12 +10,14 @@ gsap.registerPlugin(ScrollTrigger);
 const MapComponent = dynamic(() => import("./MapComponent"), { ssr: false });
 
 const poi = [
-  { icon: "🏫", name: "Centrum Środy Wlkp.", dist: "2 min jazdy" },
-  { icon: "🛒", name: "Sklepy i usługi", dist: "w pobliżu" },
-  { icon: "🏥", name: "Szpital powiatowy", dist: "5 min jazdy" },
-  { icon: "🚆", name: "Stacja PKP", dist: "5 min jazdy" },
-  { icon: "🛣️", name: "Droga S5 / Poznań", dist: "~30 km" },
-  { icon: "✈️", name: "Lotnisko Ławica", dist: "~35 km" },
+  { icon: "🏖️", name: "Plaża w Gąskach",        dist: "150 m" },
+  { icon: "🏠", name: "Latarnia morska Gąski",  dist: "w sąsiedztwie" },
+  { icon: "🚴", name: "Szlak rowerowy R10",     dist: "bezpośrednio" },
+  { icon: "🌊", name: "Sporty wodne / kite",    dist: "na plaży" },
+  { icon: "🏙️", name: "Mielno",                 dist: "12 km" },
+  { icon: "🏙️", name: "Kołobrzeg",             dist: "28 km" },
+  { icon: "🏙️", name: "Koszalin",              dist: "18 km" },
+  { icon: "🛣️", name: "Trasa S6 → Poznań",     dist: "~3 h" },
 ];
 
 export default function LocationSection() {
@@ -35,11 +37,7 @@ export default function LocationSection() {
             y: 0,
             duration: 0.7,
             ease: "power3.out",
-            scrollTrigger: {
-              trigger: el,
-              start: "top 85%",
-              once: true,
-            },
+            scrollTrigger: { trigger: el, start: "top 85%", once: true },
           }
         );
       });
@@ -55,11 +53,7 @@ export default function LocationSection() {
             stagger: 0.1,
             duration: 0.6,
             ease: "power3.out",
-            scrollTrigger: {
-              trigger: cards[0],
-              start: "top 85%",
-              once: true,
-            },
+            scrollTrigger: { trigger: cards[0], start: "top 85%", once: true },
           }
         );
       }
@@ -77,52 +71,47 @@ export default function LocationSection() {
     >
       <div className="max-w-7xl mx-auto">
         <div className="max-w-2xl mb-12">
-          <p className="gsap-reveal text-brand-wood text-xs font-medium tracking-[0.3em] uppercase mb-3">
+          <p className="gsap-reveal text-brand-sea text-xs font-medium tracking-[0.3em] uppercase mb-3">
             Lokalizacja
           </p>
           <h2
             id="lokalizacja-title"
             className="gsap-reveal font-display text-4xl md:text-5xl font-semibold text-brand-dark mb-4"
           >
-            ul. Topolska, Środa Wielkopolska
+            Gąski · gmina Mielno
           </h2>
           <p className="gsap-reveal text-gray-500 text-lg leading-relaxed">
-            Główna ulica wjazdowa do Środy Wlkp. – doskonała komunikacja,
-            a jednocześnie kameralna, rozwijająca się okolica. Autostrada S5
-            zapewnia szybki dojazd do Poznania.
+            Kameralna miejscowość nadmorska między Mielnem a Kołobrzegiem.
+            Brak dużych hoteli i sieciowych obiektów hotelowych — mniejsza
+            konkurencja, wyższe stawki, stabilne obłożenie przez cały sezon
+            od kwietnia do października.
           </p>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-12 items-start">
           {/* Mapa */}
           <div className="gsap-reveal rounded-2xl overflow-hidden shadow-lg h-96 lg:h-[500px]">
-            <MapComponent lat={52.2296} lng={17.2756} />
+            {/* Gąski, gmina Mielno */}
+            <MapComponent lat={54.2694} lng={16.0489} />
           </div>
 
           {/* POI grid */}
           <div className="gsap-reveal">
             <h3 className="font-semibold text-brand-dark text-lg mb-6">
-              W pobliżu
+              Atrakcje i odległości
             </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {poi.map((item) => (
                 <div
                   key={item.name}
                   className="poi-card flex items-center gap-4 bg-brand-cream rounded-xl p-4"
                 >
-                  <span
-                    className="text-2xl flex-shrink-0"
-                    aria-hidden="true"
-                  >
+                  <span className="text-2xl flex-shrink-0" aria-hidden="true">
                     {item.icon}
                   </span>
                   <div>
-                    <p className="font-medium text-brand-dark text-sm">
-                      {item.name}
-                    </p>
-                    <p className="text-brand-wood text-xs font-medium">
-                      {item.dist}
-                    </p>
+                    <p className="font-medium text-brand-dark text-sm">{item.name}</p>
+                    <p className="text-brand-sea text-xs font-medium">{item.dist}</p>
                   </div>
                 </div>
               ))}
@@ -130,11 +119,12 @@ export default function LocationSection() {
 
             <div className="mt-8 p-5 bg-brand-dark text-white rounded-2xl">
               <p className="font-display font-semibold text-xl mb-1">
-                30 minut od Poznania
+                Sezon wydłużony do 7 miesięcy
               </p>
               <p className="text-white/70 text-sm leading-relaxed">
-                Droga ekspresowa S5 łączy Środę Wlkp. z centrum Poznania.
-                Spokój małego miasta, dostęp do metropolii.
+                Latarnia morska, szlak rowerowy R10 (Velo Baltica) i sporty wodne
+                przyciągają turystów aktywnych od kwietnia do października.
+                Brak sieciowych hoteli = wyższe stawki przez cały sezon.
               </p>
             </div>
           </div>

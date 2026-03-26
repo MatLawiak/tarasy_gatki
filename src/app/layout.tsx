@@ -4,15 +4,15 @@ import LenisProvider from "@/components/LenisProvider";
 import CookieConsent from "@/components/CookieConsent";
 
 export const metadata: Metadata = {
-  title: "Topolska Residence – Premium nieruchomości w Środzie Wielkopolskiej",
+  title: "Tarasy Gąski – Apartamenty inwestycyjne 150 m od morza",
   description:
-    "Kameralna inwestycja premium przy ul. Topolskiej w Środzie Wielkopolskiej. 4 ekskluzywne lokale z garażami i dachem tarasowym. 30 km od Poznania.",
+    "26 apartamentów inwestycyjnych w Gąskach, 150 m od plaży. Bezobsługowy najem krótkoterminowy, model 80/20, operator BLU Apartments. Sezon 2027.",
   keywords:
-    "Topolska Residence, mieszkania Środa Wielkopolska, nieruchomości Środa Wlkp, domy premium Poznań okolice",
+    "Tarasy Gąski, apartamenty inwestycyjne morze, najem krótkoterminowy Gąski, AT Inwest, BLU Apartments, nieruchomości wakacyjne Bałtyk",
   openGraph: {
-    title: "Topolska Residence – Premium nieruchomości",
+    title: "Tarasy Gąski – Apartamenty 150 m od morza",
     description:
-      "Kameralna inwestycja przy ul. Topolskiej. 4 lokale, garaże, dach tarasowy. 30 km od Poznania.",
+      "26 apartamentów inwestycyjnych w Gąskach. Bezobsługowy najem, 80% zysku dla właściciela, operator z 12-letnim doświadczeniem.",
     images: ["/images/hero.png"],
     locale: "pl_PL",
     type: "website",
@@ -39,15 +39,21 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "RealEstateListing",
-              name: "Topolska Residence",
+              name: "Tarasy Gąski",
               description:
-                "Kameralna inwestycja premium przy ul. Topolskiej w Środzie Wielkopolskiej",
+                "26 apartamentów inwestycyjnych 150 m od morza w Gąskach, woj. zachodniopomorskie",
               address: {
                 "@type": "PostalAddress",
-                streetAddress: "ul. Topolska",
-                addressLocality: "Środa Wielkopolska",
-                postalCode: "63-000",
+                streetAddress: "ul. Turystyczna 4",
+                addressLocality: "Gąski",
+                addressRegion: "zachodniopomorskie",
                 addressCountry: "PL",
+              },
+              seller: {
+                "@type": "Organization",
+                name: "AT Inwest Gąski sp. z o.o.",
+                telephone: "+48577855511",
+                email: "info@at-inwest.pl",
               },
             }),
           }}

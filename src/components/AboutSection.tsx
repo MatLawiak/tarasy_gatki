@@ -7,41 +7,51 @@ import Image from "next/image";
 
 gsap.registerPlugin(ScrollTrigger);
 
-
 const gallery = [
-  { src: "/images/entrance.png", alt: "Główne wejście do lokali" },
-  { src: "/images/front-22.png", alt: "Elewacja frontowa" },
-  { src: "/images/night.png", alt: "Widok nocny z podświetleniem" },
-  { src: "/images/garden.png", alt: "Ogród i taras" },
-  { src: "/images/rear.jpg", alt: "Widok od strony ogrodu" },
+  { src: "/images/viz1.png", alt: "Tarasy Gąski – widok na budynek od ulicy" },
+  { src: "/images/viz2.png", alt: "Elewacja frontowa z tarasami" },
+  { src: "/images/viz3.png", alt: "Strefa rekreacyjna przy budynku" },
+  { src: "/images/viz4.png", alt: "Widok na apartamenty z tarasem dachowym" },
+  { src: "/images/viz5.png", alt: "Wnętrze apartamentu – standard wykończenia" },
+  { src: "/images/viz6.png", alt: "Widok z tarasu na okolicę" },
 ];
 
 const usp = [
   {
-    icon: "🏠",
-    title: "Kameralność",
-    desc: "Zaledwie 4 lokale – prywatność i spokój bez wielkomiejskiego zgiełku.",
+    icon: "🌊",
+    title: "150 m od plaży",
+    desc: "Najbliższy parametr wyszukiwania na portalach rezerwacyjnych. Bezkonkurencyjna odległość od morza.",
   },
   {
-    icon: "🚗",
-    title: "Garaż w bryle",
-    desc: "Parter: komfortowy garaż wbudowany w budynek – zawsze pod ręką.",
+    icon: "💼",
+    title: "Bezobsługowy gotowiec",
+    desc: "Kup, wyposaż, oddaj operatorowi i zarabiaj. Zero zaangażowania w codzienną obsługę.",
   },
   {
-    icon: "🌿",
-    title: "Dach tarasowy",
-    desc: "Unikat w okolicy. Przestronny taras na dachu – idealne miejsce do wypoczynku.",
+    icon: "🏖️",
+    title: "Tarasy i balkony",
+    desc: "Każdy apartament z własną przestrzenią zewnętrzną. 4 luksusowe tarasy na dachu na II piętrze.",
   },
   {
-    icon: "📍",
-    title: "30 km od Poznania",
-    desc: "Wygoda Poznania, spokój małego miasta. Szybki dojazd S5 i drogą ekspresową.",
+    icon: "📊",
+    title: "Model 80/20",
+    desc: "80% przychodów netto z najmu trafia do właściciela. Umowa na 10 lat z BLU Apartments.",
+  },
+  {
+    icon: "🏗️",
+    title: "Deweloper AT Inwest",
+    desc: "14 zrealizowanych inwestycji, ponad 15 000 m² PUM. Model Zaprojektuj i Wybuduj.",
+  },
+  {
+    icon: "📅",
+    title: "30 dni pobytu/rok",
+    desc: "Apartament pracuje na Ciebie. Korzystaj z niego przez 30 dni w roku w wybranych terminach.",
   },
 ];
 
 export default function AboutSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const cardsRef = useRef<HTMLDivElement>(null);
+  const cardsRef   = useRef<HTMLDivElement>(null);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const lgInstance = useRef<any>(null);
 
@@ -59,11 +69,7 @@ export default function AboutSection() {
             y: 0,
             duration: 0.8,
             ease: "power3.out",
-            scrollTrigger: {
-              trigger: el,
-              start: "top 85%",
-              once: true,
-            },
+            scrollTrigger: { trigger: el, start: "top 85%", once: true },
           }
         );
       });
@@ -76,20 +82,15 @@ export default function AboutSection() {
           {
             opacity: 1,
             y: 0,
-            stagger: 0.15,
+            stagger: 0.12,
             duration: 0.7,
             ease: "power3.out",
-            scrollTrigger: {
-              trigger: cardsRef.current,
-              start: "top 80%",
-              once: true,
-            },
+            scrollTrigger: { trigger: cardsRef.current, start: "top 80%", once: true },
           }
         );
       }
     });
 
-    // Dynamicznie ładuj lightgallery (tylko raz)
     if (!lgInstance.current) {
       import("lightgallery").then((lg) => {
         const container = document.getElementById("lg-gallery");
@@ -123,22 +124,24 @@ export default function AboutSection() {
       <div className="max-w-7xl mx-auto">
         {/* Nagłówek */}
         <div className="max-w-2xl mb-16">
-          <p className="gsap-reveal text-brand-wood text-xs font-medium tracking-[0.3em] uppercase mb-3">
+          <p className="gsap-reveal text-brand-sea text-xs font-medium tracking-[0.3em] uppercase mb-3">
             O inwestycji
           </p>
           <h2
             id="o-inwestycji-title"
             className="gsap-reveal font-display text-4xl md:text-5xl font-semibold text-brand-dark leading-tight mb-6"
           >
-            Nowoczesność w kameralnym wydaniu
+            Nowoczesna architektura
+            <br />
+            <span className="text-brand-sea">zaprojektowana pod zysk</span>
           </h2>
           <p className="gsap-reveal text-gray-600 text-lg leading-relaxed">
-            Topolska Residence to 4-lokalowy budynek mieszkalny przy głównej
-            ulicy wjazdowej do Środy Wielkopolskiej. Nowoczesna architektura
-            z elementami drewna i kamienia, garaże w bryle budynku oraz
-            ekskluzywny dach tarasowy – unikat w tej okolicy. Zaledwie 30 km
-            od Poznania, idealny dla tych, którzy cenią spokój bez rezygnowania
-            z miejskich udogodnień.
+            Tarasy Gąski to przemyślany koncept biznesowy nad Bałtykiem —
+            2 nowoczesne budynki apartamentowe w Gąskach, 150 metrów od szerokiej plaży.
+            26 apartamentów (29–52 m²) na 3 kondygnacjach, z prywatnymi tarasami,
+            balkonami i ogródkami. Architektura nawiązuje do modernistycznych domów
+            nadmorskich: drewno, szkło, tynk strukturalny, naturalne kolory.
+            Zaprojektowane przez Kacpra Bromirskiego i Tomasza Sobiśkiego.
           </p>
         </div>
 
@@ -153,11 +156,9 @@ export default function AboutSection() {
               key={img.src}
               href={img.src}
               className={`block relative overflow-hidden rounded-xl group cursor-pointer ${
-                i === 0
-                  ? "col-span-2 h-56 md:h-80"
-                  : "h-44 md:h-56"
+                i === 0 ? "col-span-2 h-56 md:h-80" : "h-44 md:h-56"
               }`}
-              aria-label={`Powiększ zdjęcie: ${img.alt}`}
+              aria-label={`Powiększ: ${img.alt}`}
             >
               <Image
                 src={img.src}
@@ -174,7 +175,7 @@ export default function AboutSection() {
         {/* USP grid */}
         <div
           ref={cardsRef}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
         >
           {usp.map((item) => (
             <div
@@ -187,9 +188,7 @@ export default function AboutSection() {
               <h3 className="font-semibold text-brand-dark text-lg mb-2">
                 {item.title}
               </h3>
-              <p className="text-gray-500 text-sm leading-relaxed">
-                {item.desc}
-              </p>
+              <p className="text-gray-500 text-sm leading-relaxed">{item.desc}</p>
             </div>
           ))}
         </div>

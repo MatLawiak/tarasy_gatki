@@ -36,15 +36,8 @@ export default function ContactForm() {
           el,
           { opacity: 0, y: 40 },
           {
-            opacity: 1,
-            y: 0,
-            duration: 0.7,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: el,
-              start: "top 85%",
-              once: true,
-            },
+            opacity: 1, y: 0, duration: 0.7, ease: "power3.out",
+            scrollTrigger: { trigger: el, start: "top 85%", once: true },
           }
         );
       });
@@ -53,7 +46,6 @@ export default function ContactForm() {
   }, []);
 
   const onSubmit = async (data: FormData) => {
-    // Symulacja wysyłki — podłącz własne API lub Formspree
     await new Promise((r) => setTimeout(r, 1000));
     console.log("Formularz:", data);
     setSent(true);
@@ -70,7 +62,7 @@ export default function ContactForm() {
       <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-16 items-start">
         {/* Lewa kolumna */}
         <div>
-          <p className="gsap-reveal text-brand-wood text-xs font-medium tracking-[0.3em] uppercase mb-3">
+          <p className="gsap-reveal text-brand-sea text-xs font-medium tracking-[0.3em] uppercase mb-3">
             Kontakt
           </p>
           <h2
@@ -79,59 +71,51 @@ export default function ContactForm() {
           >
             Zainteresowany?
             <br />
-            <span className="text-brand-wood">Napisz do nas.</span>
+            <span className="text-brand-sea">Napisz do nas.</span>
           </h2>
           <p className="gsap-reveal text-white/60 text-lg leading-relaxed mb-10">
-            Odpiszemy w ciągu 24 godzin. Możemy też umówić prezentację
-            budynku w dogodnym terminie.
+            Nasz doradca odezwie się z konkretnymi informacjami o dostępnych
+            apartamentach, harmonogramie płatności i warunkach współpracy.
           </p>
 
           <div className="gsap-reveal space-y-4">
             <div className="flex items-center gap-4">
-              <div className="w-10 h-10 rounded-full bg-brand-wood/20 flex items-center justify-center text-brand-wood flex-shrink-0">
+              <div className="w-10 h-10 rounded-full bg-brand-sea/20 flex items-center justify-center text-brand-sea flex-shrink-0">
                 📍
               </div>
               <div>
-                <p className="text-white/40 text-xs uppercase tracking-wider">
-                  Lokalizacja
-                </p>
-                <p className="text-white font-medium">
-                  ul. Topolska, 63-000 Środa Wlkp.
-                </p>
+                <p className="text-white/40 text-xs uppercase tracking-wider">Biuro sprzedaży</p>
+                <p className="text-white font-medium">ul. Turystyczna 4, Gąski</p>
               </div>
             </div>
             <div className="flex items-center gap-4">
-              <div className="w-10 h-10 rounded-full bg-brand-wood/20 flex items-center justify-center text-brand-wood flex-shrink-0">
+              <div className="w-10 h-10 rounded-full bg-brand-sea/20 flex items-center justify-center text-brand-sea flex-shrink-0">
                 📞
               </div>
               <div>
-                <p className="text-white/40 text-xs uppercase tracking-wider">
-                  Telefon
-                </p>
-                <a
-                  href="tel:+48"
-                  className="text-white font-medium hover:text-brand-wood transition-colors"
-                >
-                  [do uzupełnienia]
+                <p className="text-white/40 text-xs uppercase tracking-wider">Telefon</p>
+                <a href="tel:+48577855511" className="text-white font-medium hover:text-brand-sea transition-colors">
+                  +48 577 855 511
                 </a>
               </div>
             </div>
             <div className="flex items-center gap-4">
-              <div className="w-10 h-10 rounded-full bg-brand-wood/20 flex items-center justify-center text-brand-wood flex-shrink-0">
+              <div className="w-10 h-10 rounded-full bg-brand-sea/20 flex items-center justify-center text-brand-sea flex-shrink-0">
                 ✉️
               </div>
               <div>
-                <p className="text-white/40 text-xs uppercase tracking-wider">
-                  E-mail
-                </p>
-                <a
-                  href="mailto:kontakt@topolska-residence.pl"
-                  className="text-white font-medium hover:text-brand-wood transition-colors"
-                >
-                  kontakt@topolska-residence.pl
+                <p className="text-white/40 text-xs uppercase tracking-wider">E-mail</p>
+                <a href="mailto:info@at-inwest.pl" className="text-white font-medium hover:text-brand-sea transition-colors">
+                  info@at-inwest.pl
                 </a>
               </div>
             </div>
+          </div>
+
+          {/* Premia startowa w kontakcie */}
+          <div className="gsap-reveal mt-8 p-5 border border-brand-sea/30 rounded-xl">
+            <p className="text-brand-sea font-semibold text-sm mb-1">Wiosenna promocja startowa</p>
+            <p className="text-white/70 text-sm">−10% rabatu dla pierwszych podpisanych umów rezerwacyjnych.</p>
           </div>
         </div>
 
@@ -140,189 +124,101 @@ export default function ContactForm() {
           {sent ? (
             <div className="bg-white/10 rounded-2xl p-8 text-center">
               <div className="text-4xl mb-4">✅</div>
-              <h3 className="font-display text-2xl font-semibold text-white mb-2">
-                Wiadomość wysłana!
-              </h3>
-              <p className="text-white/60">
-                Odezwiemy się w ciągu 24 godzin.
-              </p>
-              <button
-                onClick={() => setSent(false)}
-                className="mt-6 text-brand-wood hover:text-white text-sm underline"
-              >
+              <h3 className="font-display text-2xl font-semibold text-white mb-2">Wiadomość wysłana!</h3>
+              <p className="text-white/60">Odezwiemy się w ciągu 24 godzin.</p>
+              <button onClick={() => setSent(false)} className="mt-6 text-brand-sea hover:text-white text-sm underline">
                 Wyślij kolejną wiadomość
               </button>
             </div>
           ) : (
-            <form
-              onSubmit={handleSubmit(onSubmit)}
-              className="space-y-5"
-              noValidate
-            >
+            <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
               <div className="grid sm:grid-cols-2 gap-5">
                 <div>
-                  <label
-                    htmlFor="imie"
-                    className="block text-white/70 text-sm mb-1.5"
-                  >
+                  <label htmlFor="imie" className="block text-white/70 text-sm mb-1.5">
                     Imię i nazwisko <span aria-hidden="true">*</span>
                   </label>
                   <input
-                    id="imie"
-                    type="text"
-                    placeholder="Jan Kowalski"
-                    className={`w-full bg-white/10 border rounded-xl px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:border-brand-wood transition-colors ${
-                      errors.imie
-                        ? "border-red-400"
-                        : "border-white/20 focus:border-brand-wood"
-                    }`}
-                    aria-required="true"
-                    aria-invalid={!!errors.imie}
-                    {...register("imie", {
-                      required: "Podaj imię i nazwisko",
-                    })}
+                    id="imie" type="text" placeholder="Jan Kowalski"
+                    className={`w-full bg-white/10 border rounded-xl px-4 py-3 text-white placeholder-white/30 focus:outline-none transition-colors ${errors.imie ? "border-red-400" : "border-white/20 focus:border-brand-sea"}`}
+                    aria-required="true" aria-invalid={!!errors.imie}
+                    {...register("imie", { required: "Podaj imię i nazwisko" })}
                   />
-                  {errors.imie && (
-                    <p className="text-red-400 text-xs mt-1" role="alert">
-                      {errors.imie.message}
-                    </p>
-                  )}
+                  {errors.imie && <p className="text-red-400 text-xs mt-1" role="alert">{errors.imie.message}</p>}
                 </div>
                 <div>
-                  <label
-                    htmlFor="email"
-                    className="block text-white/70 text-sm mb-1.5"
-                  >
+                  <label htmlFor="email" className="block text-white/70 text-sm mb-1.5">
                     E-mail <span aria-hidden="true">*</span>
                   </label>
                   <input
-                    id="email"
-                    type="email"
-                    placeholder="jan@example.com"
-                    className={`w-full bg-white/10 border rounded-xl px-4 py-3 text-white placeholder-white/30 focus:outline-none transition-colors ${
-                      errors.email
-                        ? "border-red-400"
-                        : "border-white/20 focus:border-brand-wood"
-                    }`}
-                    aria-required="true"
-                    aria-invalid={!!errors.email}
+                    id="email" type="email" placeholder="jan@example.com"
+                    className={`w-full bg-white/10 border rounded-xl px-4 py-3 text-white placeholder-white/30 focus:outline-none transition-colors ${errors.email ? "border-red-400" : "border-white/20 focus:border-brand-sea"}`}
+                    aria-required="true" aria-invalid={!!errors.email}
                     {...register("email", {
                       required: "Podaj adres e-mail",
-                      pattern: {
-                        value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-                        message: "Nieprawidłowy adres e-mail",
-                      },
+                      pattern: { value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: "Nieprawidłowy adres e-mail" },
                     })}
                   />
-                  {errors.email && (
-                    <p className="text-red-400 text-xs mt-1" role="alert">
-                      {errors.email.message}
-                    </p>
-                  )}
+                  {errors.email && <p className="text-red-400 text-xs mt-1" role="alert">{errors.email.message}</p>}
                 </div>
               </div>
 
               <div className="grid sm:grid-cols-2 gap-5">
                 <div>
-                  <label
-                    htmlFor="telefon"
-                    className="block text-white/70 text-sm mb-1.5"
-                  >
-                    Telefon
-                  </label>
+                  <label htmlFor="telefon" className="block text-white/70 text-sm mb-1.5">Telefon</label>
                   <input
-                    id="telefon"
-                    type="tel"
-                    placeholder="+48 500 000 000"
-                    className="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:border-brand-wood transition-colors"
+                    id="telefon" type="tel" placeholder="+48 500 000 000"
+                    className="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:border-brand-sea transition-colors"
                     {...register("telefon")}
                   />
                 </div>
                 <div>
-                  <label
-                    htmlFor="lokal"
-                    className="block text-white/70 text-sm mb-1.5"
-                  >
-                    Interesuje mnie
-                  </label>
+                  <label htmlFor="lokal" className="block text-white/70 text-sm mb-1.5">Interesuje mnie</label>
                   <select
                     id="lokal"
-                    className="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-wood transition-colors"
+                    className="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-sea transition-colors"
                     {...register("lokal")}
                   >
-                    <option value="" className="bg-brand-dark">
-                      Wybierz lokal
-                    </option>
-                    <option value="L01" className="bg-brand-dark">
-                      Lokal 01 – Parter, 70 m²
-                    </option>
-                    <option value="L02" className="bg-brand-dark">
-                      Lokal 02 – Parter, 70 m²
-                    </option>
-                    <option value="L03" className="bg-brand-dark">
-                      Lokal 03 – I piętro, 100 m²
-                    </option>
-                    <option value="L04" className="bg-brand-dark">
-                      Lokal 04 – I piętro, 100 m²
-                    </option>
-                    <option value="inne" className="bg-brand-dark">
-                      Inne / nie wiem jeszcze
-                    </option>
+                    <option value="" className="bg-brand-dark">Wybierz apartament</option>
+                    <option value="parter-2pok" className="bg-brand-dark">Parter – 2 pokoje (29–38 m²)</option>
+                    <option value="parter-3pok" className="bg-brand-dark">Parter – 3 pokoje (52 m²)</option>
+                    <option value="pietro1-2pok" className="bg-brand-dark">I piętro – 2 pokoje (29–40 m²)</option>
+                    <option value="pietro1-3pok" className="bg-brand-dark">I piętro – 3 pokoje (40–52 m²)</option>
+                    <option value="pietro2-taras" className="bg-brand-dark">II piętro – taras dachowy ★</option>
+                    <option value="inne" className="bg-brand-dark">Nie wiem jeszcze</option>
                   </select>
                 </div>
               </div>
 
               <div>
-                <label
-                  htmlFor="wiadomosc"
-                  className="block text-white/70 text-sm mb-1.5"
-                >
-                  Wiadomość
-                </label>
+                <label htmlFor="wiadomosc" className="block text-white/70 text-sm mb-1.5">Wiadomość</label>
                 <textarea
-                  id="wiadomosc"
-                  rows={4}
+                  id="wiadomosc" rows={4}
                   placeholder="Napisz, czego szukasz lub zadaj pytanie..."
-                  className="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:border-brand-wood transition-colors resize-none"
+                  className="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:border-brand-sea transition-colors resize-none"
                   {...register("wiadomosc")}
                 />
               </div>
 
               <div className="flex items-start gap-3">
                 <input
-                  id="rodo"
-                  type="checkbox"
-                  className="mt-1 w-4 h-4 accent-brand-wood flex-shrink-0"
+                  id="rodo" type="checkbox"
+                  className="mt-1 w-4 h-4 accent-brand-sea flex-shrink-0"
                   aria-required="true"
-                  {...register("rodo", {
-                    required: "Zgoda na przetwarzanie danych jest wymagana",
-                  })}
+                  {...register("rodo", { required: "Zgoda na przetwarzanie danych jest wymagana" })}
                 />
-                <label
-                  htmlFor="rodo"
-                  className="text-white/50 text-xs leading-relaxed"
-                >
-                  Wyrażam zgodę na przetwarzanie moich danych osobowych
-                  w celu obsługi zapytania, zgodnie z{" "}
-                  <a
-                    href="/polityka-prywatnosci/"
-                    className="text-brand-wood hover:text-white underline"
-                  >
+                <label htmlFor="rodo" className="text-white/50 text-xs leading-relaxed">
+                  Wyrażam zgodę na przetwarzanie moich danych osobowych przez AT INWEST Sp. z o.o.
+                  z siedzibą w Święty Marcin 29/8, 61-806 Poznań w celu obsługi zapytania, zgodnie z{" "}
+                  <a href="/polityka-prywatnosci/" className="text-brand-sea hover:text-white underline">
                     Polityką prywatności
-                  </a>
-                  . <span aria-hidden="true">*</span>
+                  </a>. <span aria-hidden="true">*</span>
                 </label>
               </div>
-              {errors.rodo && (
-                <p className="text-red-400 text-xs" role="alert">
-                  {errors.rodo.message}
-                </p>
-              )}
+              {errors.rodo && <p className="text-red-400 text-xs" role="alert">{errors.rodo.message}</p>}
 
               <button
-                type="submit"
-                disabled={isSubmitting}
-                className="w-full bg-brand-wood text-white font-medium py-4 rounded-full hover:bg-white hover:text-brand-dark transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                type="submit" disabled={isSubmitting}
+                className="w-full bg-brand-sea text-white font-medium py-4 rounded-full hover:bg-brand-deep transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isSubmitting ? "Wysyłanie..." : "Wyślij wiadomość"}
               </button>
